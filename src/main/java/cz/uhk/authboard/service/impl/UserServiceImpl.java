@@ -11,7 +11,9 @@ import lombok.AllArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 @AllArgsConstructor
@@ -35,7 +37,8 @@ public class UserServiceImpl implements UserService {
 
 
     @Override
-    public List<User> getUsers() {
-        return List.of();
+    public List<UserResponseDto> getUsers() {
+        List<User> users = userRepository.findAll();
+        return users.stream().map(userMapper::toResponseDto).toList();
     }
 }
